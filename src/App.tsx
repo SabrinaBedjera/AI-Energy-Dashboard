@@ -472,8 +472,13 @@ function App() {
     setPanelOpen(true);
   };
 
+  // "?embed" shows only the explorer, so other sites (such as Babs's portfolio)
+  // can frame just the map. The normal page is unchanged without it.
+  const embed = new URLSearchParams(window.location.search).has("embed");
+
   return (
     <main>
+      {!embed && (<>
       <Scrolly
         boundaries={enrichedBoundaries}
         powerLines={powerLines}
@@ -496,6 +501,7 @@ function App() {
           strategy, rules and energy mix. Use the buttons to filter the dots or add layers.
         </p>
       </div>
+      </>)}
 
       <section className="map-experience explorer side-layout">
         <button className="mobile-filter-toggle" aria-expanded={mobileFiltersOpen} aria-controls="map-filters" onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}>
@@ -699,6 +705,7 @@ function App() {
           Full version preserved on archive/charts-before-removal (commit 2c09cb3).
           Restore ChartsSection and its jump link only if requested. */}
 
+      {!embed && (
       <section id="methods" className="about">
         <h2>About my methods</h2>
         <div className="about-copy">
@@ -765,6 +772,7 @@ function App() {
           <span>Last updated {__LAST_UPDATED__} · Data prepared November 10–22, 2026</span>
         </footer>
       </section>
+      )}
     </main>
   );
 }
